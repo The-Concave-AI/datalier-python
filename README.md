@@ -97,7 +97,7 @@ platform did not run them (429, 503, or failing to connect), so nothing is done 
 
 See [examples/](examples) for runnable scripts. To report a security problem see [SECURITY.md](SECURITY.md).
 
-## Upgrading from 0.1
+## Upgrading from 0.1 (now 2.0)
 
 All 0.1 methods still work (`upload`, `transform`, `label`, `get_quality`, `snapshot`, `export`, ...).
 `client.transform` and `client.label` are both callable (the old style) and namespaces (the new style).

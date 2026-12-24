@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0
+## 2.0.0
 - Every customer-facing platform area as a namespace (about 590 routes): datasets, transform, label, versions,
   exports, governance, pipelines, tasks, observe (all of Observability), sources, account (read only).
 - Typed errors, automatic retries with backoff, `pipelines.wait()`, `paginate()`, file uploads for predictions and
