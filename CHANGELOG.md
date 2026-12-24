@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2
+- `client.wait_for_job(job_id)` waits for a labelling, export or drift job.
+- `from datalier import Client` works as a short name for `DatalierClient`.
+
 ## 2.0.1
 - Package description updated.
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "datalier"
-version = "2.0.1"
+version = "2.0.2"
 description = "Datalier by Concave AI - Data Infrastructure to Empower AI/ML Models"
 readme = "README.md"
 license = "MIT"

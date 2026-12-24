@@ -154,6 +154,23 @@ class DatalierClient:
     def __exit__(self, *args):
         self.close()
 
+    def wait_for_job(self, job_id: str, timeout: float = 1800, poll_interval: float = 3,
+                     on_progress=None) -> Any:
+        """Wait for a background job (labelling, an export, a drift check) and return its final state.
+        Raises WaitTimeout when `timeout` seconds pass; the job keeps running on the platform."""
+        import time
+        from .errors import WaitTimeout
+        deadline = time.monotonic() + timeout
+        while True:
+            job = self.request("GET", f"/api/v1/jobs/{job_id}")
+            if on_progress:
+                on_progress(job)
+            if job.get("status") in ("complete", "completed", "failed", "stopped", "cancelled", "canceled"):
+                return job
+            if time.monotonic() >= deadline:
+                raise WaitTimeout(f"Job {job_id} is still {job.get('status')} after {timeout:.0f}s", detail=job)
+            time.sleep(poll_interval)
+
     def paginate(self, fn, *args, page_size: int = 100, key: Optional[str] = None, **kwargs) -> Iterator[Any]:
         """Iterate every item of a list call that takes limit/offset, e.g.
         `for t in client.paginate(client.tasks.list_tasks, days=30)`. `key` names the list inside the response
