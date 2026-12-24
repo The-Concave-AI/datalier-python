@@ -95,6 +95,8 @@ Reads are retried with backoff on 429 and 502 to 504 and on connection problems.
 platform did not run them (429, 503, or failing to connect), so nothing is done twice.
 `client.paginate(fn, ...)` iterates every item of a list call that takes `limit` and `offset`.
 
+See [examples/](examples) for runnable scripts. To report a security problem see [SECURITY.md](SECURITY.md).
+
 ## Upgrading from 0.1
 
 All 0.1 methods still work (`upload`, `transform`, `label`, `get_quality`, `snapshot`, `export`, ...).
